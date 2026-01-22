@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kitchen - Meal Booking System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- HEADER -->
+  <div class="header">
+    <i class="fas fa-arrow-left" onclick="history.back()"></i>
+    <h1>Kitchen</h1>
+    <div class="header-actions">
+      <i class="fas fa-bars" id="menuBtn"></i>
+      <i class="fas fa-bookmark" id="bookmarkBtn"></i>
+      <i class="fas fa-qrcode" id="qrBtn"></i>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab" onclick="switchTab(0)">Live/Upcoming</div>
+    <div class="tab" onclick="switchTab(1)">Cancelled/Expired</div>
+    <div class="tab active" onclick="switchTab(2)">Daily Meal Booking</div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+    <!-- TODAY'S MEAL CARD -->
+    <div class="meal-card">
+      <div class="meal-header">
+        <div class="meal-header-left">
+          <i class="fas fa-shopping-bag" style="color:var(--success)"></i>
+          Today's Meal
+        </div>
+        <div class="scan-btn" onclick="openQR()">
+          <i class="fas fa-qrcode"></i> Scan QR
+        </div>
+      </div>
+
+      <div class="meal-content">
+        <b>Breakfast</b>
+        <div class="meal-item">
+          <div class="meal-left">
+            <div class="veg-indicator"></div>
+            <div>
+              <div><b>Breakfast Veg</b></div>
+              <small>Outlet: Boys Hostel V Pure Veg Canteen</small>
+            </div>
+          </div>
+          <i class="fas fa-qrcode"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO BUTTONS -->
+    <div class="info-buttons">
+      <div class="info-btn" onclick="showOutletSchedule()">
+        <div class="info-badge">i</div> Outlet Schedule
+      </div>
+      <div class="info-btn" onclick="showBookingTime()">
+        <div class="info-badge">i</div> Booking Time
+      </div>
+    </div>
+
+    <!-- DATE SELECTION -->
+    <div class="section-title">
+      <i class="fas fa-calendar"></i> Select Date Range
+    </div>
+    <div class="input-box" onclick="openDatePicker()">
+      Jan 22, 2026 – Jan 22, 2026
+      <i class="fas fa-calendar-alt"></i>
+    </div>
+
+    <!-- OUTLETS SELECTION -->
+    <div class="section-title">
+      <i class="fas fa-store"></i> Select Outlet
+    </div>
+
+    <!-- OUTLET CARDS -->
+    <div class="outlet-list">
+      <div class="card" onclick="selectOutlet(this)">
+        <div>
+          <b>Kv Hostel Canteen Non Veg</b><br>
+          <small>Kitchen: Kv Hostel Canteen</small>
+        </div>
+        <div class="food-icon nonveg"><span></span></div>
+      </div>
+
+      <div class="card" onclick="selectOutlet(this)">
+        <div>
+          <b>Mahura Boys Hostel Canteen Non Veg</b><br>
+          <small>Kitchen: Mahura Boys Hostel</small>
+        </div>
+        <div class="food-icon nonveg"><span></span></div>
+      </div>
+
+      <div class="card" onclick="selectOutlet(this)">
+        <div>
+          <b>Kv Hostel Canteen Veg</b><br>
+          <small>Kitchen: Kv Hostel Canteen</small>
+        </div>
+        <div class="food-icon veg"><span></span></div>
+      </div>
+
+      <div class="card" onclick="selectOutlet(this)">
+        <div>
+          <b>Jagamara Boys Hostel Canteen Veg</b><br>
+          <small>Kitchen: Jagamara Boys Hostel</small>
+        </div>
+        <div class="food-icon veg"><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING ACTION BUTTON -->
+  <div class="fab" onclick="openProfile()">
+    <i class="fas fa-user"></i>
+  </div>
+
+  <!-- QR MODAL -->
+  <div class="modal" id="qrModal">
+    <div class="modal-content qr-modal">
+      <div class="qr-wrapper">
+        <!-- Camera -->
+        <div id="qr-reader"></div>
+
+        <!-- Overlay -->
+        <div class="scanner-overlay">
+          <div class="scanner-box">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+           
+          </div>
+        
+        </div>
+
+        <!-- Cancel -->
+        <button class="qr-cancel" onclick="closeQR()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <!-- SUCCESS MODAL -->
+<div class="modal show" id="successModal">
+  <div class="success-popup">
+
+    <!-- Profile Image with Glow -->
+    <div class="success-avatar">
+      <img src="p.png" />
+    </div>
+
+    <h2 class="success-name">Prashant kumar</h2>
+
+    <div class="success-details">
+      <p>Meal For: <b>lunch</b></p>
+      <p>Outlet : <b>Boys Hostel V Pure Veg Canteen</b></p>
+    </div>
+
+    <p class="success-status">Verified Successfully</p>
+
+    <div class="success-buttons">
+      <button class="btn-link" onclick="closeSuccess()">Not Now</button>
+      <button class="btn-green" onclick="availMeal()">Avail Meal!!</button>
+    </div>
+
+  </div>
+</div>
+
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="script.js"></script>
+</body>
+</html>
